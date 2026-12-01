@@ -53,4 +53,15 @@ const d = f.descrever('contrato');
 assert.equal(d.campos.length, 10);
 assert.equal(typeof d.campos[0].paraCliente, 'undefined');
 
+// Diagnóstico de clínica: opções fixas, texto longo e conversão
+const dc = f.validar('diagnostico-clinica', { nome_clinica: 'Clínica Sorriso', tipo_clinica: 'Odontologia', cidade: 'Pagani, Palhoça', profissionais: '2 a 3', consultas_dia: '6 a 15', como_marca: 'WhatsApp', faltas: '1 a 3', prontuario: 'Planilha', convenio: 'Sim', principal_dor: 'A agenda fica confusa e perdemos consultas', nome_responsavel: 'Dra. Ana', whatsapp: '48999990000' });
+assert.equal(dc.ok, true, JSON.stringify(dc.erros));
+assert.equal(f.validar('diagnostico-clinica', { ...dc.dados, tipo_clinica: 'Inventada' }).erros.tipo_clinica, 'Escolha uma das opções');
+const dcCli = f.paraCliente('diagnostico-clinica', dc.dados);
+assert.equal(dcCli.empresa, 'Clínica Sorriso');
+assert.equal(dcCli.nome, 'Dra. Ana');
+assert.equal(dcCli.segmento, 'Odontologia');
+assert.equal(dcCli.statusCli, 'Lead');
+assert.equal(f.descrever('diagnostico-clinica').campos.find(c => c.nome === 'tipo_clinica').opcoes.length, 9);
+
 console.log('TESTES DOS FORMULÁRIOS PASSARAM');
