@@ -22,6 +22,8 @@
   label { display:block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
   .ajuda { font-size: 12px; color: var(--sub); margin: -2px 0 6px; }
   .obrig { color: var(--erro); }
+  select, textarea { width:100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--borda); background: var(--bg); color: var(--texto); font-size: 15px; font-family: inherit; }
+  textarea { resize: vertical; }
   input { width:100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--borda); background: var(--bg); color: var(--texto); font-size: 15px; }
   input:focus { outline: none; border-color: var(--acento); }
   input.invalido { border-color: var(--erro); }
@@ -84,7 +86,11 @@
       const modo = c.tipo === 'tel' ? 'tel' : '';
       html.push(`<div class="campo" data-campo="${c.nome}">
         <label for="c-${c.nome}">${c.rotulo}${c.obrigatorio ? ' <span class="obrig">*</span>' : ''}</label>
-        <input id="c-${c.nome}" name="${c.nome}" type="${tipoInput}" ${modo ? 'inputmode="tel"' : ''} autocomplete="off">
+        ${c.tipo === 'select'
+          ? `<select id="c-${c.nome}" name="${c.nome}"><option value="">Escolha…</option>${c.opcoes.map(o => `<option value="${o}">${o}</option>`).join('')}</select>`
+          : c.tipo === 'textarea'
+          ? `<textarea id="c-${c.nome}" name="${c.nome}" rows="3"></textarea>`
+          : `<input id="c-${c.nome}" name="${c.nome}" type="${tipoInput}" ${modo ? 'inputmode="tel"' : ''} autocomplete="off">`}
         <div class="msg-erro" id="e-${c.nome}"></div>
       </div>`);
     }
