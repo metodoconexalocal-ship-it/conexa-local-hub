@@ -186,10 +186,26 @@
   }
 
   // ── tela inicial: campanhas ───────────────────────────────────────────
+  // Importa, uma única vez, a lista de contabilidades que vem no sistema (data/prospeccao-contabilidades.json)
+  async function importarListaInicial() {
+    const CHAVE = '_prospListaContabilidades_v1';
+    try { if (localStorage.getItem(CHAVE)) return false; } catch (e) { return false; }
+    try {
+      const r = await fetch('/data/prospeccao-contabilidades.json', { cache: 'no-store' });
+      if (!r.ok) return false;
+      const txt = await r.text();
+      localStorage.setItem(CHAVE, '1');
+      await P.importar([new File([txt], 'prospeccao-contabilidades.json', { type: 'application/json' })]);
+      return true;
+    } catch (e) { return false; }
+  }
+
   P.abrir = async () => {
     $('main-content').innerHTML = '<div class="page-wrap" style="color:var(--text-muted)"><i class="bi bi-hourglass-split"></i> Carregando prospecções…</div>';
     S.camp = null;
     await carregarTudo();
+    // Lista de contabilidades (uma vez só): empresas já prospectadas em qualquer campanha são puladas
+    if (await importarListaInicial()) await carregarTudo();
     if (S.pendente && abrirPendente()) return;
     inicio();
   };
@@ -385,7 +401,8 @@
             const tel = String(e0.tel || e0.whatsapp || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
             if (!tel) continue;
             const id = camp.id + '_' + tel;
-            const existe = S.emps.find((x) => x.id === id);
+            // Mesmo telefone em qualquer campanha = já prospectada: não entra de novo
+            const existe = S.emps.find((x) => x.id === id) || S.emps.find((x) => x.tel === tel);
             // empresa que já está na lista: só completa a ficha (campos vazios), sem mexer em etapa e histórico
             if (existe && e0.ficha && !j.substituir) {
               const f = { ...(existe.ficha || {}) }; let mudou = false;

@@ -1,0 +1,541 @@
+{
+  "campanha": {
+    "id": "contabilidades-google",
+    "nome": "Contabilidades — perfil no Google",
+    "tipo": "google",
+    "descricao": "Contabilidades de Palhoça, São José e região. Abordagem: análise do perfil no Google e conversa de 15 minutos. Sem preço nesta etapa.",
+    "preco": "",
+    "texto1": "Oi! Tudo bem? Aqui é a Amanda, da Conexa Local. A gente cuida do perfil no Google de negócios aqui da região.\n\nAnalisei o perfil \"{NOME}\" no Google e encontrei alguns ajustes simples que hoje podem fazer vocês perderem clientes para quem aparece antes no mapa.\n\nQueria te apresentar numa conversa rápida de 15 minutos, por vídeo ou ligação. E o plano fica com vocês no final, fechando com a gente ou não 🙂\n\nQual dia fica melhor para você na próxima semana?",
+    "textosNicho": {},
+    "texto2": "",
+    "extras": [],
+    "equipe": [
+      {
+        "nome": "Amanda",
+        "whatsapp": "",
+        "nichos": []
+      }
+    ],
+    "porPeriodo": 50,
+    "ativa": true
+  },
+  "empresas": [
+    {
+      "nome": "Voccon Contabilidade Palhoça",
+      "curto": "Voccon Contabilidade Palhoça",
+      "tel": "48984638938",
+      "nicho": "Contabilidade",
+      "cat": "Assessoria contábil",
+      "end": "R. Najla Carone Guedert, 838 - Sl 402",
+      "nota": "5,0",
+      "aval": "330",
+      "insta": "",
+      "ficha": {
+        "outras": "vocconcontabilidade.com.br"
+      }
+    },
+    {
+      "nome": "Contabilidade Números Mágicos",
+      "curto": "Contabilidade Números Mágicos",
+      "tel": "48991893313",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. Padova, 175",
+      "nota": "5,0",
+      "aval": "3",
+      "insta": ""
+    },
+    {
+      "nome": "AGCONTA CONTABILIDADE",
+      "curto": "AGCONTA CONTABILIDADE",
+      "tel": "48996050892",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. Najla Carone Guedert, 838",
+      "nota": "5,0",
+      "aval": "1",
+      "insta": "",
+      "ficha": {
+        "outras": "www.agcontacontabilidade.com"
+      }
+    },
+    {
+      "nome": "CONTABILIDADE PALHOÇA",
+      "curto": "CONTABILIDADE PALHOÇA",
+      "tel": "48999569431",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. João Born, 1287",
+      "nota": "",
+      "aval": "0",
+      "insta": ""
+    },
+    {
+      "nome": "MR Contabilidade",
+      "curto": "MR Contabilidade",
+      "tel": "48991598085",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. Monte Cambirela, 455",
+      "nota": "",
+      "aval": "0",
+      "insta": "",
+      "ficha": {
+        "outras": "mercontabilidade.com.br"
+      }
+    },
+    {
+      "nome": "PH Certificação Digital",
+      "curto": "PH Certificação Digital",
+      "tel": "48988444489",
+      "nicho": "Contabilidade",
+      "cat": "Contador(a) certificado(a)",
+      "end": "R. Dona Ivone, 52",
+      "nota": "",
+      "aval": "0",
+      "insta": ""
+    },
+    {
+      "nome": "PRECISÃO CONTABIL",
+      "curto": "PRECISÃO CONTABIL",
+      "tel": "48996737214",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. Natalino Campos Schaimann, 1150",
+      "nota": "5,0",
+      "aval": "1",
+      "insta": "",
+      "ficha": {
+        "outras": "precisaocontabilonline.com.br"
+      }
+    },
+    {
+      "nome": "Alternati Contabilidade e Consultoria",
+      "curto": "Alternati Contabilidade e Consultoria",
+      "tel": "48991936487",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. Nossa Sra. do Rosário, 1127",
+      "nota": "5,0",
+      "aval": "3",
+      "insta": "",
+      "ficha": {
+        "outras": "alternati.com.br"
+      }
+    },
+    {
+      "nome": "SICONT Assessoria Contábil",
+      "curto": "SICONT Assessoria Contábil",
+      "tel": "48984115078",
+      "nicho": "Contabilidade",
+      "cat": "Assessoria contábil",
+      "end": "Rua Carmosina Medeiros da Silveira",
+      "nota": "5,0",
+      "aval": "2",
+      "insta": ""
+    },
+    {
+      "nome": "Valvie Contabilidade",
+      "curto": "Valvie Contabilidade",
+      "tel": "48991728423",
+      "nicho": "Contabilidade",
+      "cat": "Contador(a) certificado(a)",
+      "end": "R. Natalino Campos Schaimann, 1100",
+      "nota": "5,0",
+      "aval": "8",
+      "insta": "",
+      "ficha": {
+        "outras": "valviecontabilidade.com.br"
+      }
+    },
+    {
+      "nome": "SimplyCont Contabilidade",
+      "curto": "SimplyCont Contabilidade",
+      "tel": "48996731596",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "Rua Paulo Henrique da Silva, 104",
+      "nota": "",
+      "aval": "0",
+      "insta": ""
+    },
+    {
+      "nome": "Rabelo Contábil",
+      "curto": "Rabelo Contábil",
+      "tel": "48988036971",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "Av. Paulo Roberto Vidal, 1455 - Cs 620",
+      "nota": "",
+      "aval": "0",
+      "insta": ""
+    },
+    {
+      "nome": "SW Contabilidade",
+      "curto": "SW Contabilidade",
+      "tel": "48996952818",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. Herondi Maran, 43",
+      "nota": "5,0",
+      "aval": "6",
+      "insta": "",
+      "ficha": {
+        "outras": "wa.me/5548996952818"
+      }
+    },
+    {
+      "nome": "Essencial Saúde Contábil",
+      "curto": "Essencial Saúde Contábil",
+      "tel": "48988070029",
+      "nicho": "Contabilidade",
+      "cat": "Assessoria contábil",
+      "end": "R. José Cosme Pamplona, 2220",
+      "nota": "5,0",
+      "aval": "1",
+      "insta": "",
+      "ficha": {
+        "outras": "ntwdoctor.com.br/unidades/ntw-doctor-palhoca"
+      }
+    },
+    {
+      "nome": "SolutCon Soluções Empresariais",
+      "curto": "SolutCon Soluções Empresariais",
+      "tel": "48996617202",
+      "nicho": "Contabilidade",
+      "cat": "Assessoria contábil",
+      "end": "R. José Cosme Pamplona, 2220",
+      "nota": "5,0",
+      "aval": "9",
+      "insta": "",
+      "ficha": {
+        "outras": "www.solutcon.com.br"
+      }
+    },
+    {
+      "nome": "TM Contabilidade",
+      "curto": "TM Contabilidade",
+      "tel": "48991877950",
+      "nicho": "Contabilidade",
+      "cat": "Contador(a) certificado(a)",
+      "end": "Moradas Palhoca 2, Casa E21",
+      "nota": "5,0",
+      "aval": "4",
+      "insta": "",
+      "ficha": {
+        "outras": "www.instagram.com/thais_mesquitah"
+      }
+    },
+    {
+      "nome": "Koerich Contabilidade e Consultoria",
+      "curto": "Koerich Contabilidade e Consultoria",
+      "tel": "48991412623",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. Chapecó, 188",
+      "nota": "5,0",
+      "aval": "2",
+      "insta": "",
+      "ficha": {
+        "outras": "www.instagram.com/contabilidadekoerich"
+      }
+    },
+    {
+      "nome": "R&P Contabilidade",
+      "curto": "R&P Contabilidade",
+      "tel": "48984062107",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. Theófilo Leonardo Schimitt, 52",
+      "nota": "5,0",
+      "aval": "3",
+      "insta": ""
+    },
+    {
+      "nome": "IJS Contabilidade",
+      "curto": "IJS Contabilidade",
+      "tel": "48984231104",
+      "nicho": "Contabilidade",
+      "cat": "Assessoria contábil",
+      "end": "R. Pref. Reinoldo Alves, 929",
+      "nota": "5,0",
+      "aval": "8",
+      "insta": ""
+    },
+    {
+      "nome": "Contabily Contabilidade e Assessoria",
+      "curto": "Contabily Contabilidade e Assessoria",
+      "tel": "48984166079",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. Petúnia, 474",
+      "nota": "5,0",
+      "aval": "1",
+      "insta": "",
+      "ficha": {
+        "outras": "contabily.my.canva.site"
+      }
+    },
+    {
+      "nome": "RL contabilidade",
+      "curto": "RL contabilidade",
+      "tel": "48999525073",
+      "nicho": "Contabilidade",
+      "cat": "Assessoria contábil",
+      "end": "R. da Pedra, 347",
+      "nota": "5,0",
+      "aval": "1",
+      "insta": "",
+      "ficha": {
+        "outras": "rlcontabilidade.cnt.br"
+      }
+    },
+    {
+      "nome": "Voccon Contabilidade em São José SC",
+      "curto": "Voccon Contabilidade em São José SC",
+      "tel": "48984638938",
+      "nicho": "Contabilidade",
+      "cat": "Assessoria contábil",
+      "end": "R. Flávio Silva, 110",
+      "nota": "5,0",
+      "aval": "190",
+      "insta": "",
+      "ficha": {
+        "outras": "vocconcontabilidade.com.br"
+      }
+    },
+    {
+      "nome": "Jacques Contabilidade",
+      "curto": "Jacques Contabilidade",
+      "tel": "48984142742",
+      "nicho": "Contabilidade",
+      "cat": "Assessoria contábil",
+      "end": "R. Francisco Ferreira Filho, 157",
+      "nota": "5,0",
+      "aval": "145",
+      "insta": "",
+      "ficha": {
+        "outras": "www.instagram.com/jacquescontabilidade"
+      }
+    },
+    {
+      "nome": "Sandra Contabilidade & Assessoria Empresarial",
+      "curto": "Sandra Contabilidade & Assessoria Empres",
+      "tel": "48996379461",
+      "nicho": "Contabilidade",
+      "cat": "Assessoria contábil",
+      "end": "R. Gaspar Neves, 3172 - Sl 101",
+      "nota": "5,0",
+      "aval": "2",
+      "insta": ""
+    },
+    {
+      "nome": "Ceres Contabilidade São José",
+      "curto": "Ceres Contabilidade São José",
+      "tel": "48996282705",
+      "nicho": "Contabilidade",
+      "cat": "Contador(a) certificado(a)",
+      "end": "Av. Josué di Bernardi, 478 - 3° Andar",
+      "nota": "5,0",
+      "aval": "105",
+      "insta": "",
+      "ficha": {
+        "outras": "ciaceres.com.br"
+      }
+    },
+    {
+      "nome": "Góss Contabilidade",
+      "curto": "Góss Contabilidade",
+      "tel": "48984528217",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. Adhemar da Silva, 1047 - Sl 105",
+      "nota": "5,0",
+      "aval": "3",
+      "insta": "",
+      "ficha": {
+        "outras": "www.gosscontabilidade.com.br"
+      }
+    },
+    {
+      "nome": "Farol Contabilidade",
+      "curto": "Farol Contabilidade",
+      "tel": "48984398670",
+      "nicho": "Contabilidade",
+      "cat": "Serviço de contabilidade de custos",
+      "end": "R. Princesa Isabel, 345 - Sl 218",
+      "nota": "5,0",
+      "aval": "5",
+      "insta": "",
+      "ficha": {
+        "outras": "farolcontabilidadedigital.com.br"
+      }
+    },
+    {
+      "nome": "Contabilidade São José/SC - Johnata Consultoria Contábil",
+      "curto": "Contabilidade São José/SC - Johnata Cons",
+      "tel": "48985069255",
+      "nicho": "Contabilidade",
+      "cat": "Contador(a) certificado(a)",
+      "end": "R. Mihail Dimitri Alves, 150 - Sala - Casa 02",
+      "nota": "5,0",
+      "aval": "3",
+      "insta": "",
+      "ficha": {
+        "outras": "www.instagram.com/johnataconsultoria"
+      }
+    },
+    {
+      "nome": "HF Contabilidade e Administração",
+      "curto": "HF Contabilidade e Administração",
+      "tel": "48999164588",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "Life Business Torre 2 - R. João Grumiche, 1712 - Lj 4",
+      "nota": "5,0",
+      "aval": "4",
+      "insta": ""
+    },
+    {
+      "nome": "Multicon Contabilidade & Assessoria",
+      "curto": "Multicon Contabilidade & Assessoria",
+      "tel": "48991190883",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. Joséfina Borsato, 62",
+      "nota": "5,0",
+      "aval": "1",
+      "insta": ""
+    },
+    {
+      "nome": "Nova Contabilidade Assessoria Empresarial",
+      "curto": "Nova Contabilidade Assessoria Empresaria",
+      "tel": "48991895185",
+      "nicho": "Contabilidade",
+      "cat": "Assessoria contábil",
+      "end": "R. Rosa Maria Martins, 10 - 1 andar",
+      "nota": "3,0",
+      "aval": "1",
+      "insta": ""
+    },
+    {
+      "nome": "PH Contabilidade",
+      "curto": "PH Contabilidade",
+      "tel": "48974005715",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. Osni Cerqueira Lima, 273",
+      "nota": "5,0",
+      "aval": "1",
+      "insta": ""
+    },
+    {
+      "nome": "Bcore Contabilidade",
+      "curto": "Bcore Contabilidade",
+      "tel": "48996268858",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. Dona Leonildes Coelho",
+      "nota": "",
+      "aval": "0",
+      "insta": "",
+      "ficha": {
+        "outras": "www.instagram.com/bcorecontabil"
+      }
+    },
+    {
+      "nome": "PWG Assessoria Contábil e Empresarial",
+      "curto": "PWG Assessoria Contábil e Empresarial",
+      "tel": "48999940287",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. João Amaral Rios, 573",
+      "nota": "5,0",
+      "aval": "9",
+      "insta": ""
+    },
+    {
+      "nome": "New Accounting",
+      "curto": "New Accounting",
+      "tel": "48996368683",
+      "nicho": "Contabilidade",
+      "cat": "Assessoria contábil",
+      "end": "R. José João de Andrade, 2557",
+      "nota": "",
+      "aval": "0",
+      "insta": ""
+    },
+    {
+      "nome": "Contadora Fran Dorvalina",
+      "curto": "Contadora Fran Dorvalina",
+      "tel": "48991339921",
+      "nicho": "Contabilidade",
+      "cat": "Contador(a) certificado(a)",
+      "end": "R. Honória Virgilina Machado",
+      "nota": "",
+      "aval": "0",
+      "insta": "",
+      "ficha": {
+        "outras": "keepo.io/contadorafrandorvalina"
+      }
+    },
+    {
+      "nome": "Sulporte Assessoria",
+      "curto": "Sulporte Assessoria",
+      "tel": "48984116559",
+      "nicho": "Contabilidade",
+      "cat": "Assessoria contábil",
+      "end": "Rua Araucaria, 766 Potecas",
+      "nota": "5,0",
+      "aval": "2",
+      "insta": ""
+    },
+    {
+      "nome": "P1 CONTABIL",
+      "curto": "P1 CONTABIL",
+      "tel": "48991257141",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. Ver. Arthur Manoel Mariano, 1864 - S 05 PISO SUPERIOR",
+      "nota": "5,0",
+      "aval": "2",
+      "insta": ""
+    },
+    {
+      "nome": "KN CONTABILIDADE E ASSESSORIA LTDA",
+      "curto": "KN CONTABILIDADE E ASSESSORIA LTDA",
+      "tel": "49998110768",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "ED. VITÓRIA OFFICE - R. Dr. Heitor Blum, 310 - Sl 813",
+      "nota": "5,0",
+      "aval": "1",
+      "insta": ""
+    },
+    {
+      "nome": "Norte Consult Contabilidade",
+      "curto": "Norte Consult Contabilidade",
+      "tel": "48991030012",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. São Pio X",
+      "nota": "5,0",
+      "aval": "1",
+      "insta": "",
+      "ficha": {
+        "outras": "www.norteconsult.com.br"
+      }
+    },
+    {
+      "nome": "B&M Contabilidade",
+      "curto": "B&M Contabilidade",
+      "tel": "48984540551",
+      "nicho": "Contabilidade",
+      "cat": "Escritório de contabilidade",
+      "end": "R. Jacobe Weingartner",
+      "nota": "",
+      "aval": "0",
+      "insta": ""
+    }
+  ]
+}
