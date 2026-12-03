@@ -80,7 +80,7 @@
         }
         if ((it.produtos || []).length) {
           h2 += '<div class="prods">' + it.produtos.map(function (p) {
-            return '<div class="prod"><div class="pi">' + img(p.img, p.nome, p.foto) + '</div><div class="pb">' + (p.categoria ? '<div class="pc">' + esc(p.categoria) + '</div>' : '') + '<b>' + esc(p.nome) + '</b>' + (p.preco ? '<div class="pr">' + esc(p.preco) + '</div>' : '') + (p.descricao ? '<p>' + esc(p.descricao) + '</p>' : '') + '</div></div>';
+            return '<div class="prod"><div class="pi' + (p.img2 ? ' duo' : '') + '">' + (p.img2 ? '<div><span class="mtag">1</span>' + img(p.img, p.nome) + '</div><div><span class="mtag">2</span>' + img(p.img2, p.nome) + '</div>' : img(p.img, p.nome, p.foto)) + '</div><div class="pb">' + (p.categoria ? '<div class="pc">' + esc(p.categoria) + '</div>' : '') + '<b>' + esc(p.nome) + '</b>' + (p.preco ? '<div class="pr">' + esc(p.preco) + '</div>' : '') + (p.descricao ? '<p>' + esc(p.descricao) + '</p>' : '') + '</div></div>';
           }).join('') + '</div>';
         }
         if ((it.posts || []).length) {
@@ -134,9 +134,9 @@
         ((V.atributos || []).length ? '<div class="grow"><span class="ic">✓</span><div>' + V.atributos.map(esc).join(' · ') + '</div></div>' : '') + '</div>';
       if (prods.length) {
         h3 += '<div class="gpane' + (aba === 'produtos' ? ' on' : '') + '" data-pane="produtos"><div class="gsec" style="padding-bottom:8px"><h4>Produtos</h4></div>' +
-          (cats.length > 1 ? '<div class="gcats"><button class="on" data-cat="">Todos</button>' + cats.map(function (c) { return '<button data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>' : '') +
+          (prods.some(function (p) { return p.img2; }) ? '<div class="gmodelos"><span>Capas:</span>' + (V.modelosCapa && V.modelosCapa.length ? V.modelosCapa : ['Modelo 1', 'Modelo 2']).slice(0, 2).map(function (n, k) { return '<button' + (k === 0 ? ' class="on"' : '') + ' data-mod="' + (k + 1) + '">' + esc(n) + '</button>'; }).join('') + '</div>' : '') + (cats.length > 1 ? '<div class="gcats"><button class="on" data-cat="">Todos</button>' + cats.map(function (c) { return '<button data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>' : '') +
           '<div class="gprods">' + prods.map(function (p, i) {
-            return '<button class="gprod" data-pi="' + i + '" data-c="' + esc(p.categoria || 'Produtos') + '"><div class="gi">' + gimg(p.img, p.foto) + '</div><div class="gt2">' + esc(p.nome) + (p.preco ? '<div class="gp">' + esc(p.preco) + '</div>' : '') + '</div></button>';
+            return '<button class="gprod" data-pi="' + i + '" data-c="' + esc(p.categoria || 'Produtos') + '"><div class="gi" data-i1="' + esc(p.img || '') + '" data-i2="' + esc(p.img2 || p.img || '') + '">' + gimg(p.img, p.foto) + '</div><div class="gt2">' + esc(p.nome) + (p.preco ? '<div class="gp">' + esc(p.preco) + '</div>' : '') + '</div></button>';
           }).join('') + '</div></div>';
       }
       if ((V.servicos || []).length) {
@@ -248,11 +248,20 @@
           root.querySelectorAll('.gprod').forEach(function (p) { p.style.display = !c || p.getAttribute('data-c') === c ? '' : 'none'; });
         });
       });
+      var modelo = 1;
+      root.querySelectorAll('.gmodelos button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          modelo = +b.getAttribute('data-mod');
+          root.querySelectorAll('.gmodelos button').forEach(function (x) { x.classList.toggle('on', x === b); });
+          root.querySelectorAll('.gprod .gi').forEach(function (g) { var im = g.querySelector('img'), s = g.getAttribute('data-i' + modelo); if (im && s) im.src = s; });
+        });
+      });
       var gm = root.querySelector('.gmodal'), gmc = root.querySelector('.gm');
       root.querySelectorAll('.gprod').forEach(function (b) {
         b.addEventListener('click', function () {
           var p = prodsV[+b.getAttribute('data-pi')];
-          gmc.innerHTML = (p.img ? '<img src="' + esc(p.img) + '" alt="">' : '') + '<div class="gmb"><button class="gx" aria-label="Fechar">✕</button><h5>' + esc(p.nome) + '</h5>' +
+          var pimg = modelo === 2 && p.img2 ? p.img2 : p.img;
+          gmc.innerHTML = (pimg ? '<img src="' + esc(pimg) + '" alt="">' : '') + '<div class="gmb"><button class="gx" aria-label="Fechar">✕</button><h5>' + esc(p.nome) + '</h5>' +
             (p.preco ? '<div style="margin-top:4px;color:#202124">' + esc(p.preco) + '</div>' : '') + (p.categoria ? '<div style="color:#70757a;font-size:13px;margin-top:2px">' + esc(p.categoria) + '</div>' : '') +
             (p.descricao ? '<p style="color:#3c4043;font-size:13.5px">' + esc(p.descricao) + '</p>' : '') + (p.botao ? (/^https:\/\//.test(p.link || '') ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener" style="color:#1a73e8;font-weight:600;font-size:13px;text-decoration:none">' + esc(p.botao) + '</a>' : '<span style="color:#1a73e8;font-weight:600;font-size:13px">' + esc(p.botao) + '</span>') : '') + '</div>';
           gm.classList.add('on');
