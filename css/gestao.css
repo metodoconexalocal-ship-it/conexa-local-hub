@@ -1,0 +1,59 @@
+/* Gestão Mensal do Google — complementa css/relatorio.css (mesmo visual Conexa Local) */
+.gm-steps { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) }
+.gm-foco { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px }
+.gm-foco span { border: 1px solid var(--border-hi); border-radius: 999px; padding: 5px 12px; font-size: .84rem; color: var(--cyan); background: rgba(101,231,243,.06) }
+.kpi b small { font-size: .9rem; color: var(--dim); font-weight: 600 }
+.gm-bar { height: 6px; background: rgba(255,255,255,.07); border-radius: 9px; overflow: hidden; margin-top: 10px }
+.gm-bar i { display: block; height: 100%; background: var(--grad) }
+.gm-inclui { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px }
+.gm-inclui div { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px 15px; color: var(--muted); font-size: .92rem }
+.gm-inclui i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--grad); margin-top: 8px }
+
+/* postagens */
+.gm-post-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; align-items: start }
+.gm-art { padding: 0; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #141230; cursor: zoom-in; aspect-ratio: 750/540; width: 100% }
+.gm-art img { width: 100%; height: 100%; object-fit: cover }
+.gm-post .code { font-size: .72rem; letter-spacing: .14em; color: var(--cyan); font-weight: 700; margin-bottom: 6px }
+.gm-post h3 { font-size: 1.2rem }
+.gm-post .why { color: var(--muted); margin: 8px 0 0; font-size: .9rem }
+.gm-post .box { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px }
+.gm-post .box .txt { font-size: .92rem }
+.gm-btnrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px }
+.gm-btnrow .apb { font-size: .8rem; font-weight: 600; color: var(--cyan); border: 1px solid var(--border-hi); border-radius: 999px; padding: 5px 12px; text-decoration: none }
+.gm-kw { font-size: .76rem; color: var(--dim) }
+.gm-post .note { display: none }
+.gm-post.st-aj .note { display: block }
+
+/* métricas */
+.gm-delta { display: block; font-style: normal; font-size: .78rem; margin-top: 6px; color: var(--dim) }
+.gm-delta.up { color: var(--ok) } .gm-delta.down { color: var(--crit) }
+.gm-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 8px }
+.gm-rank { display: grid; gap: 10px }
+.gm-rank div { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: .9rem }
+.gm-rank span { color: var(--muted) }
+.gm-rank b { font-family: var(--display) }
+.gm-rank i { grid-column: 1 / -1; height: 6px; border-radius: 9px; background: var(--grad) }
+
+/* evolução */
+.gm-evo { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px }
+.gm-evo .panel > b { font-family: var(--display); font-size: .95rem }
+.gm-cols { display: flex; gap: 8px; align-items: flex-end; height: 150px; margin-top: 12px }
+.gm-cols > div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; min-width: 0 }
+.gm-cols i { width: 100%; max-width: 42px; border-radius: 7px 7px 3px 3px; background: rgba(167,96,253,.35) }
+.gm-cols .on i { background: var(--grad) }
+.gm-cols .v { font-size: .78rem; font-weight: 700; font-family: var(--display) }
+.gm-cols .m { font-size: .72rem; color: var(--dim) }
+
+/* trabalho */
+.gm-tl { display: grid; gap: 10px; position: relative }
+.gm-ev { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px }
+.gm-ev .ic { flex: none; width: 38px; height: 38px; border-radius: 11px; background: rgba(167,96,253,.12); display: grid; place-items: center }
+.gm-ev svg { width: 20px; height: 20px; fill: none; stroke: var(--cyan); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+.gm-ev .dt { font-size: .74rem; color: var(--dim); letter-spacing: .06em }
+.gm-ev b { font-family: var(--display); font-size: .98rem }
+.gm-ev p { margin: 4px 0 0; color: var(--muted); font-size: .88rem; white-space: pre-line }
+
+.lb > div { max-width: 1100px }
+@media (max-width: 760px) {
+  .gm-post-grid { grid-template-columns: minmax(0, 1fr) }
+}

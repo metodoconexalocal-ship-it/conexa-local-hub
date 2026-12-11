@@ -2028,6 +2028,7 @@ function showPage(page) {
     'gmn-diagnosticos':   '<span>GMN</span> — Diagnósticos',
     'gmn-relatorios':     '<span>GMN</span> — Relatórios do Perfil',
     'gmn-entregas':       '<span>GMN</span> — Entrega Final',
+    'gmn-gestao':         '<span>GMN</span> — Gestão Mensal',
     'gmn-metricas':       '<span>GMN</span> — Métricas em Tempo Real',
     'gmn-checklist':      '<span>Projetos</span> — Tarefas do Dia',
     'portal-access':      '<span>Portal</span> — Gerenciar Acessos',
@@ -2073,6 +2074,7 @@ function showPage(page) {
   else if (page === 'gmn-diagnosticos')   { if (window.Diagnosticos) window.Diagnosticos.abrir(); }
   else if (page === 'gmn-relatorios')     { if (window.Relatorios) window.Relatorios.abrir(); }
   else if (page === 'gmn-entregas')       { if (window.Entregas) window.Entregas.abrir(); }
+  else if (page === 'gmn-gestao')         { if (window.Gestao) window.Gestao.abrir(); }
   else if (page.startsWith('gmn-'))        { if (window.GMN) window.GMN.route(page); else if (page === 'gmn-metricas') renderGMNMetricas(); }
   document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
   // Destaca o item do menu que chama esta página (pelo onclick, independente da ordem das seções)
