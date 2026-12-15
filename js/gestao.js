@@ -145,7 +145,7 @@
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
           <div><div style="font-weight:700;font-size:15px">${esc(c.nome)}</div><div style="color:var(--text-muted);font-size:12px">${esc(c.plano || '')}${c.cidade ? ' · ' + esc(c.cidade) : ''}</div></div>
           ${st ? `<span class="ges-pill" style="color:${st.c}">${st.l}</span>` : ''}</div>
-        <div style="color:var(--text-secondary);font-size:12.5px">${todos.length ? `Contrato ${esc(nomeMes(todos[0], true))} a ${esc(nomeMes(todos[todos.length - 1], true))}${idx >= 0 ? ` · mês ${idx + 1} de ${todos.length}` : ''}` : 'Sem período definido'}${c.diaVencimento ? ' · vence dia ' + esc(c.diaVencimento) : ''}</div>
+        <div style="color:var(--text-secondary);font-size:12.5px">${c.inicio && c.fim && todos.length ? `Contrato ${esc(nomeMes(todos[0], true))} a ${esc(nomeMes(todos[todos.length - 1], true))}${idx >= 0 ? ` · mês ${idx + 1} de ${todos.length}` : ''}` : 'Contrato a definir'}${c.diaVencimento ? ' · vence dia ' + esc(c.diaVencimento) : ''}</div>
         ${ultimo ? `<div style="font-size:12.5px">${esc(nomeMes(ultimo.mes))}: ${((ultimo.dados || {}).postagens || []).length} postagens${rr ? ` · <span style="color:var(--green)">✓ ${rr.ok}</span> · <span style="color:var(--yellow)">✎ ${rr.aj}</span>` : ''}</div>` : '<div style="font-size:12.5px;color:var(--text-muted)">Nenhum mês ainda</div>'}
       </div>`;
     };
@@ -155,16 +155,40 @@
         <div style="color:var(--text-secondary);font-size:13px;margin-top:4px">Clientes recorrentes. Cada mês tem as postagens para aprovar, as métricas do perfil e o trabalho feito. O cliente aprova pelo link.</div></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <label class="btn btn-ghost" style="cursor:pointer"><i class="bi bi-upload"></i> Importar mês do Claude (.json)<input type="file" accept=".json,application/json" style="display:none" onchange="Gestao.importar(this.files[0]);this.value=''"></label>
+          <label class="btn btn-ghost" style="cursor:pointer"><i class="bi bi-people"></i> Importar cadastro (.json)<input type="file" accept=".json,application/json" style="display:none" onchange="Gestao.importarCadastro(this.files[0]);this.value=''"></label>
           <button class="btn btn-primary" onclick="Gestao.novoCliente()"><i class="bi bi-plus-lg"></i> Novo cliente</button>
         </div>
       </div>
       ${ativos.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px">${ativos.map(card).join('')}</div>` : `<div style="border:1px dashed var(--border-bright);border-radius:var(--radius-lg);padding:40px 20px;text-align:center;color:var(--text-secondary)"><div style="font-size:30px"><i class="bi bi-arrow-repeat"></i></div><p>Nenhum cliente de gestão mensal ainda.</p><p style="font-size:13px">Importe o mês que o Claude gerou (ele cria o cliente junto) ou cadastre um cliente.</p></div>`}
       ${inativos.length ? `<div style="margin-top:22px;font-weight:600;color:var(--text-secondary);font-size:13px">Encerrados</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:8px;opacity:.7">${inativos.map(card).join('')}</div>` : ''}
+      ${cronograma()}
       <div id="ges-progresso" style="margin-top:14px;color:var(--text-secondary);font-size:13px"></div>
     </div>`;
   }
 
-  const clienteVazio = (nome) => ({ nome: nome || '', responsavel: '', cidade: '', nicho: '', perfilId: '', gmnPerfilId: '', plano: 'Gestão mensal', valor: '', inicio: '', fim: '', diaVencimento: '10', whatsapp: '', entregaveis: [], ativo: true, observacoes: '' });
+  // Cronograma: todas as postagens dos clientes ativos, por data de entrada no Google
+  const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  const diaSem = (d) => { const x = new Date(d + 'T12:00:00'); return isNaN(x) ? '' : DIAS[x.getDay()]; };
+  const ST_COR = { 'para-aprovar': 'var(--text-muted)', aprovado: 'var(--green)', ajustar: 'var(--yellow)', agendado: 'var(--accent)', publicado: 'var(--blue)' };
+  function cronograma() {
+    const hoje = new Date().toISOString().slice(0, 10);
+    const ativos = Object.fromEntries(S.clientes.filter((c) => c.ativo !== false).map((c) => [c.id, c]));
+    const linhasC = [];
+    S.meses.forEach((m) => { const c = ativos[m.clienteId]; if (!c) return; ((m.dados || {}).postagens || []).forEach((p) => linhasC.push({ c, m, p })); });
+    if (!linhasC.length) return '';
+    linhasC.sort((a, b) => String(a.p.data || '9').localeCompare(String(b.p.data || '9')) || String(a.c.nome).localeCompare(String(b.c.nome)));
+    const corte = new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10);
+    const vis = S.cronoTudo ? linhasC : linhasC.filter((x) => !x.p.data || x.p.data >= corte);
+    const nomeSt = Object.fromEntries(ST_POST);
+    const rows = vis.map(({ c, m, p }) => {
+      const atrasada = p.programarEm && p.programarEm < hoje && !['agendado', 'publicado'].includes(p.status);
+      return `<tr style="cursor:pointer" onclick="Gestao.cliente('${esc(c.id)}','${esc(m.mes)}')"><td style="padding:7px 8px;border-top:1px solid var(--border);white-space:nowrap;font-weight:600">${p.data ? diaSem(p.data) + ' ' + esc(dataBR(p.data)) : 'sem data'}${p.horario ? ' <span style="color:var(--text-muted);font-weight:400">' + esc(p.horario) + '</span>' : ''}</td><td style="padding:7px 8px;border-top:1px solid var(--border)">${esc(c.nome)}</td><td style="padding:7px 8px;border-top:1px solid var(--border)"><b style="color:var(--blue)">${esc(p.id || '')}</b> ${esc(p.titulo || 'a definir')}</td><td style="padding:7px 8px;border-top:1px solid var(--border);white-space:nowrap;color:${atrasada ? 'var(--red)' : 'var(--text-secondary)'}">${p.programarEm ? esc(dataBR(p.programarEm)) + (atrasada ? ' (atrasada)' : '') : '—'}</td><td style="padding:7px 8px;border-top:1px solid var(--border);white-space:nowrap;color:${ST_COR[p.status] || 'var(--text-muted)'};font-weight:600">${esc(nomeSt[p.status] || 'Para aprovar')}</td></tr>`;
+    }).join('');
+    return `<div style="margin-top:22px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><div><div style="font-weight:700">Cronograma de postagens</div><div style="font-size:12px;color:var(--text-secondary)">Todas as postagens dos clientes ativos, pela data em que entram no Google. Clique para abrir o mês.</div></div><button class="btn btn-ghost" style="font-size:11.5px;padding:4px 9px" onclick="Gestao.cronoTudo()">${S.cronoTudo ? 'Só as próximas' : 'Mostrar as antigas'}</button></div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr style="text-align:left;color:var(--text-muted);font-size:11.5px"><th style="padding:6px 8px">Entra no Google</th><th style="padding:6px 8px">Cliente</th><th style="padding:6px 8px">Postagem</th><th style="padding:6px 8px">Programar em</th><th style="padding:6px 8px">Situação</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  }
+  G.cronoTudo = () => { S.cronoTudo = !S.cronoTudo; renderLista(); };
+
+  const clienteVazio = (nome) => ({ nome: nome || '', responsavel: '', cidade: '', nicho: '', perfilId: '', gmnPerfilId: '', plano: 'Gestão mensal', valor: '', inicio: '', fim: '', diaVencimento: '', whatsapp: '', entregaveis: [], ativo: true, observacoes: '' });
   G.novoCliente = async () => {
     const nome = prompt('Nome do cliente:'); if (!nome) return;
     let id = slug(nome); if (!id) return;
@@ -211,6 +235,29 @@
       S.aba = 'resumo';
       await G.cliente(cid, dados.mes);
     } catch (e) { console.error(e); prog(''); alert('Não consegui importar: ' + e.message); }
+  };
+
+  // Cadastro em lote: { clientes: [{ id, nome, ... }], meses: [{ clienteId, mes, dados }] }
+  // Cliente existente: só completa campos vazios. Mês existente: só entra se ainda não existir.
+  G.importarCadastro = async (pacote) => {
+    if (pacote instanceof Blob) pacote = JSON.parse(await pacote.text());
+    if (!S.clientes.length) await carregar();
+    const campos = ['nome', 'responsavel', 'cidade', 'nicho', 'perfilId', 'plano', 'valor', 'inicio', 'fim', 'diaVencimento', 'whatsapp', 'entregaveis', 'instagram', 'site', 'observacoes', 'chat'];
+    let nc = 0, nm = 0;
+    for (const c of pacote.clientes || []) {
+      const id = c.id || slug(c.nome); if (!id) continue;
+      const atual = S.clientes.find((x) => x.id === id);
+      if (!atual) { const novo = { ...clienteVazio(c.nome), createdAt: new Date().toISOString() }; campos.forEach((k) => { if (c[k] != null && c[k] !== '') novo[k] = c[k]; }); await window.dbSet(COL, id, novo); nc++; }
+      else { let mud = false; campos.forEach((k) => { const vazio = atual[k] == null || atual[k] === '' || (Array.isArray(atual[k]) && !atual[k].length); if (vazio && c[k] != null && c[k] !== '') { atual[k] = c[k]; mud = true; } }); if (mud) { const { id: _i, ...r } = atual; await window.dbSet(COL, id, r); } }
+    }
+    for (const m of pacote.meses || []) {
+      const mid = m.clienteId + '_' + m.mes;
+      if (await window.dbGet(MES, mid).catch(() => null)) continue;
+      await window.dbSet(MES, mid, { clienteId: m.clienteId, mes: m.mes, status: 'producao', token: '', dados: m.dados, createdAt: new Date().toISOString() }); nm++;
+    }
+    await carregar(); renderLista();
+    toast(nc + ' clientes e ' + nm + ' meses cadastrados');
+    return { clientes: nc, meses: nm };
   };
 
   /* ── Painel do cliente ──────────────────────────────────────────────────── */
@@ -285,6 +332,7 @@
       ${row(f('nicho', 'Nicho', { w: 2 }), f('plano', 'Plano'), f('valor', 'Valor mensal (R$)'))}
       ${row(f('inicio', 'Início', { type: 'date' }), f('fim', 'Último mês (vencimento)', { type: 'date' }), f('diaVencimento', 'Dia do vencimento'), f('whatsapp', 'WhatsApp do cliente (55...)'))}
       ${row(f('perfilId', 'Id do perfil no Google (business/…)', { w: 2 }), `<label style="flex:2;min-width:200px;margin-bottom:10px"><span style="display:block;font-size:11.5px;color:var(--text-secondary);margin-bottom:3px">Perfil no GMN Hub</span><select class="form-input" data-c="gmnPerfilId" style="width:100%"><option value="">— nenhum —</option>${S.perfis.map((p) => `<option value="${esc(p.id)}" ${p.id === c.gmnPerfilId ? 'selected' : ''}>${esc(p.nome)}</option>`).join('')}</select></label>`)}
+      ${row(f('instagram', 'Instagram (de onde vêm os conteúdos)', { w: 2 }), f('site', 'Site'), f('chat', 'Chat do Claude deste cliente'))}
       ${f('entregaveis', 'O que o plano inclui todo mês (um por linha, aparece para o cliente)', { area: true, lines: true, rows: 3 })}
       ${f('observacoes', 'Observações internas', { area: true, rows: 2 })}
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn btn-primary" onclick="Gestao.salvarCliente()"><i class="bi bi-save"></i> Salvar contrato</button>
@@ -340,7 +388,7 @@
     </div>`).join('') + `<div style="margin-top:8px">${btnMini('<i class="bi bi-plus"></i> ' + (opt.add || 'Adicionar'), `Gestao.adicionar('${path}')`)}</div>`;
   }
   const NOVOS = {
-    postagens: () => { const n = (S.mes.dados.postagens || []).length + 1; return { id: 'P' + n, data: '', horario: '09:00', titulo: '', objetivo: '', img: '', texto: '', botao: 'Saiba mais', link: S.cliente.whatsapp ? `https://wa.me/${S.cliente.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo Google e vi a publicação sobre ')}` : '', palavras: [], status: 'para-aprovar' }; },
+    postagens: () => { const n = (S.mes.dados.postagens || []).length + 1; return { id: 'P' + n, data: '', horario: '09:00', programarEm: '', titulo: '', objetivo: '', img: '', texto: '', botao: 'Saiba mais', link: S.cliente.whatsapp ? `https://wa.me/${S.cliente.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo Google e vi a publicação sobre ')}` : '', palavras: [], status: 'para-aprovar' }; },
     'metricas.itens': () => ({ id: '', label: '', valor: '', anterior: '' }), 'metricas.termos': () => ({ termo: '', valor: '' }), 'metricas.plataformas': () => ({ label: '', valor: '' }), 'metricas.prints': () => ({ img: '', titulo: '' }),
     trabalho: () => ({ data: new Date().toISOString().slice(0, 10), tipo: 'outro', titulo: '', detalhe: '' }), historico: () => ({ data: '', titulo: '', texto: '', img: '' }),
   };
@@ -358,7 +406,7 @@
     const resp = (S.mes.token && S.respostas[S.mes.token]) || {};
     const resumo = ps.length ? `<div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:6px">${ps.map((p, i) => { const s = ((resp.respostas || {})[p.id || 'P' + (i + 1)] || {}).st; return `<span style="margin-right:12px"><b>${esc(p.id)}</b> ${esc(p.data ? dataBR(p.data) : 'sem data')} ${s === 'ok' ? '<span style="color:var(--green)">✓ cliente aprovou</span>' : s === 'aj' ? '<span style="color:var(--yellow)">✎ cliente pediu ajuste</span>' : ''}</span>`; }).join('')}</div>` : '';
     return bloco('Postagens do mês (arte, legenda e botão)', resumo + linhas('postagens', [
-      { k: 'id', l: 'Código', w: '0 0 70px', min: 70 }, { k: 'data', l: 'Data', type: 'date', min: 130 }, { k: 'horario', l: 'Horário', min: 80, w: '0 0 90px' }, { k: 'status', l: 'Situação', sel: ST_POST },
+      { k: 'id', l: 'Código', w: '0 0 70px', min: 70 }, { k: 'data', l: 'Data', type: 'date', min: 130 }, { k: 'horario', l: 'Horário', min: 80, w: '0 0 90px' }, { k: 'programarEm', l: 'Programar no Google em', type: 'date', min: 130 }, { k: 'status', l: 'Situação', sel: ST_POST },
       { k: 'titulo', l: 'Título', w: 3 }, { k: 'objetivo', l: 'Por que esta postagem (aparece para o cliente)', w: 4, area: true },
       { k: 'texto', l: 'Legenda para o Google', w: 6, area: true, rows: 5 }, { k: 'botao', l: 'Botão' }, { k: 'link', l: 'Link do botão (WhatsApp)', w: 4, copiar: true }, { k: 'palavras', l: 'Palavras-chave (separadas por vírgula)', w: 4, csv: true },
     ], { img: 'img', ih: 108, iw: 150, imgTxt: 'Arte', add: 'Nova postagem' }));
